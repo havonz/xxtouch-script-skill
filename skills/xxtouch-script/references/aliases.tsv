@@ -134,6 +134,11 @@ TrollStore edition	TrollStore edition,references/api/xxt.env.md
 alerthelper	references/api/alerthelper.md
 AlertHelper	references/api/alerthelper.md
 system alert automation	references/api/alerthelper.md
+@xxt.portable	references/api/lua_closure_dump.md
+portable callback	references/api/lua_closure_dump.md
+unable to dump given function	references/api/lua_closure_dump.md
+settings.eval	references/api/Dialog.xui.md
+settings.callback	references/api/Dialog.xui.md
 human assist	references/human-assist.md
 assist task	references/human-assist.md
 .tmp/xxtouch-ai	references/human-assist.md

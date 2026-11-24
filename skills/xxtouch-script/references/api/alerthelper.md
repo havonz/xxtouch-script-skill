@@ -44,7 +44,7 @@ alerthelper.setRules({
 })
 ```
 
-All conditions in a rule are matched with `and`. String fields use Lua pattern containment matching.
+Within a `conditions` table, all fields must match. String fields use Lua pattern containment matching.
 
 ```lua
 conditions = {
@@ -80,6 +80,28 @@ actions = {
 - `clickCancel` / `clickPreferred` click the corresponding button when set to `true`.
 - `log = true` uses default logging. A function receives alert info and can decide how to log.
 - Button titles and text-field keys in `actions` are treated as literal text, not Lua patterns.
+
+### Saved rule callbacks
+
+`setRules` saves the rule functions for use in the alert handler. Mark function-valued `conditions`, `actions`, and `actions.log` at their definitions. Read the alert from the parameter. Table conditions, button names, and `log = true` need only their data values.
+
+This rule logs a matching title and leaves the buttons untouched.
+
+```lua
+local alerthelper = require("alerthelper")
+alerthelper.setRules({
+    {
+        conditions = function(alert) -- @xxt.portable
+            return alert.title == "Test complete"
+        end,
+        actions = {
+            log = function(alert) -- @xxt.portable
+                sys.log(alert.title)
+            end,
+        },
+    },
+})
+```
 
 ### Match Flow
 

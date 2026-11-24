@@ -3,6 +3,8 @@ XXTLanControl,LCC	references/lancontrol.md	XXTLanControl.lua acquisition, initia
 XXT_HOME_PATH,XXT_BIN_PATH,XXT_LUA_PATH,XXT_LIB_PATH,XXT_RES_PATH,XXT_LOG_PATH,XXT_TESSDATA_PATH,XXT_SCRIPTS_PATH,IS_TROLLSTORE_EDITION	references/api/xxt.env.md	XXTouch built-in environment variables
 xxtouch.activator_callback	references/api/xxtouch.activator_callback.md	Activator callback
 alerthelper,alerthelper.setRules,alerthelper.clearRules,alerthelper.plainPattern,alerthelper.equalPattern	references/api/alerthelper.md	Auto-handle system alert dialogs
+ui_elerthelper,ui_elerthelper.setRules,ui_elerthelper.enable,ui_elerthelper.eq	references/api/ui_elerthelper.md	Save UI element alert rules and logging callbacks
+app.eval,lua_closure_dump	references/api/lua_closure_dump.md	Export a Lua callback and its arguments
 profile,profile.import,profile.install,profile.list,profile.filter,profile.fetch,profile.remove,profile.clear	references/api/profile.md	Manage iOS configuration profiles (.mobileconfig)
 app.all_procs,app.front_bid,app.front_pid,app.pid_for_bid,app.is_running	references/api/app.processes.md	App processes/frontmost/running state
 app.bundle_path	references/api/app.bundle_path.md	App bundle path

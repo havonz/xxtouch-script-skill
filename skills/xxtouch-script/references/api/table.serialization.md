@@ -4,18 +4,20 @@ Purpose: Table serialization/load
 
 ## Serialize Table
 ```lua
-table_text = table.deep_dump(associative_table)
+table_text = table.deep_dump(associative_table, options)
 ```
 
 ### Example
 ```lua
-local s = table.deep_dump(_G)
+local s = table.deep_dump({retries = 3})
 sys.alert(s)
 ```
 
 ### Parameters
 - associative_table
     table, the table to serialize into a string.
+- options
+    Optional. Omit it for data-only output or set `dump_function = true` in the options table to save functions.
 
 ### Returns
 - table_text
@@ -23,7 +25,23 @@ sys.alert(s)
 
 ### Notes
 Serialization output is not guaranteed to be compatible between versions; output may differ across versions.
-Non-table reference types, such as userdata and functions, cannot be deserialized by `table.load_string`; only human readability is guaranteed.
+Userdata are saved as display text. Functions are also written as strings by default.
+
+### Save functions in a table
+
+Use `{dump_function = true}` or the shorthand `true` as the second argument to include exportable Lua functions. Mark each function at its definition, including those in nested tables. If a function cannot be dumped, its field is saved as a string and cannot be called after loading.
+
+```lua
+local job = {
+    attempts = 2,
+    next_attempt = function(previous) -- @xxt.portable
+        return previous + 1
+    end,
+}
+local text = table.deep_dump(job, {dump_function = true})
+local restored = assert(table.load_string(text))
+assert(restored.next_attempt(restored.attempts) == 3)
+```
 
 ## Load Table from Text
 ```lua
@@ -42,12 +60,11 @@ sys.alert(t.b)
 
 ### Parameters
 - table_text
-    string, serialized tree-structured table text. It can only contain static data and must not contain dynamic code.
+    string, serialized table text. Use the output of `table.deep_dump` to restore tables containing exported functions.
 
 ### Returns
 - associative_table
     table | nil, returns the table structure on successful load, or `nil` on failure.
 
 ### Notes
-`table.load_string` can be treated as an inverse of `table.deep_dump` to some extent. Actual usability depends on whether cyclic references or non-table reference types exist.
-Unlike `load`, this function does not execute code in the text; it only reads static data from it.
+The loader reconstructs saved Lua functions when the receiving runtime uses the same bytecode dialect. The example passes `attempts` explicitly because a dump omits captured outer local values.

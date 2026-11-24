@@ -47,13 +47,19 @@ dlg:add_image({image = screen.image(), height = 420})
 
 XUI add-control calls return `dialog, control`. Use the control object for live updates, then reload the dialog.
 
+`settings.eval` runs on the UI side. Mark a function-valued `eval` and read the control's data from `args`. The regular `settings.callback` runs in the original script and can capture local variables such as `dlg` and `label`.
+
 ```lua
+dialog.engine = "xui"
 local dlg = dialog()
 local label, button
 
 dlg, label = dlg:add_label("Waiting", {alignment = "Center"})
 dlg, button = dlg:add_button("Generate", {
     alignment = "Center",
+    eval = function(args) -- @xxt.portable
+        sys.log(args.label)
+    end,
     callback = function()
         label:set("label", utils.gen_uuid())
         dlg:reload()
