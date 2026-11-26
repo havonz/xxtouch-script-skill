@@ -127,7 +127,7 @@ Remote control when the operator clicks Done:
 { kind = "device-control", completed = true }
 ```
 
-When the operator expands Manual Submit and submits valid JSON, `result` is the Lua value decoded from that JSON. For example, submitting:
+When the operator expands Submit manually and submits valid JSON, `result` is the Lua value decoded from that JSON. For example, submitting:
 
 ```json
 {"allowed":true,"reason":"confirmed by operator"}
@@ -145,7 +145,7 @@ When the operator manually submits non-JSON plain text:
 { note = "plain text content" }
 ```
 
-Empty Manual Submit content is not submitted, so the script keeps waiting.
+Empty Submit manually content is not submitted, so the script keeps waiting.
 
 ## Errors and Statuses
 
