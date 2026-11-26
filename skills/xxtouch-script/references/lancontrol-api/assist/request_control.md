@@ -14,7 +14,7 @@ result, err, task = LCC.assist.request_control(options)
 ## Return Values
 
 - result  
-    Table or `nil`. The submitted result on success. Clicking Done returns `{ kind = "device-control", completed = true }`. Expanding Manual Submit and submitting valid JSON returns the Lua table decoded from that JSON; submitting plain text returns `{ note = "text content" }`.
+    Table or `nil`. The submitted result on success. Clicking Done returns `{ kind = "device-control", completed = true }`. Expanding Submit manually and submitting valid JSON returns the Lua table decoded from that JSON; submitting plain text returns `{ note = "text content" }`.
 - err  
     String or `nil`. Failure reason.
 - task  
@@ -26,10 +26,10 @@ result, err, task = LCC.assist.request_control(options)
 > The operator remote-controls the device, finishes the step, clicks Done, and the script continues.  
 > Make the `text` field clearly state what the operator needs to finish.  
 
-Done and Manual Submit are different submit paths:
+Done and Submit manually are different submit paths:
 
 - Click Done when the operator only needs to mark the remote-control work complete. It always returns `{ kind = "device-control", completed = true }`.
-- Click Submit inside Manual Submit when the operator needs to return extra information to the script. Valid JSON is returned as structured data; non-JSON text is returned as `{ note = "..." }`; empty content is not submitted.
+- Click Submit inside Submit manually when the operator needs to return extra information to the script. Valid JSON is returned as structured data; non-JSON text is returned as `{ note = "..." }`; empty content is not submitted.
 
 ## Example
 
