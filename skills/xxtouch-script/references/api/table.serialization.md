@@ -31,6 +31,8 @@ Userdata are saved as display text. Functions are also written as strings by def
 
 Use `{dump_function = true}` or the shorthand `true` as the second argument to include exportable Lua functions. Mark each function at its definition, including those in nested tables. If a function cannot be dumped, its field is saved as a string and cannot be called after loading.
 
+The [`-- @xxt.portable` marker](lua_closure_dump.md) requires XXTouch versions after 20261128 on the encryption side.
+
 ```lua
 local job = {
     attempts = 2,

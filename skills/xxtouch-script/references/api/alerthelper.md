@@ -85,6 +85,8 @@ actions = {
 
 `setRules` saves the rule functions for use in the alert handler. Mark function-valued `conditions`, `actions`, and `actions.log` at their definitions. Read the alert from the parameter. Table conditions, button names, and `log = true` need only their data values.
 
+The [`-- @xxt.portable` marker](lua_closure_dump.md) requires XXTouch versions after 20261128 on the encryption side.
+
 This rule logs a matching title and leaves the buttons untouched.
 
 ```lua

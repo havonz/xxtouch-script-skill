@@ -13,6 +13,20 @@ configuration profile	references/api/profile.md
 install profile	profile.import,profile.install
 query profiles	profile.list,profile.filter,profile.fetch
 remove profile	profile.remove,profile.clear
+ethconf	references/api/ethconf.md
+wificonf	references/api/wificonf.md
+network configuration	references/api/ethconf.md,references/api/wificonf.md
+Ethernet configuration	references/api/ethconf.md
+interface configuration	ethconf.interfaces,ethconf.get_config,ethconf.set_config
+Wi-Fi configuration	references/api/wificonf.md
+saved Wi-Fi	wificonf.networks,wificonf.get_config,wificonf.set_config
+SSID configuration	references/api/wificonf.md
+static IP	references/api/ethconf.md,references/api/wificonf.md
+DHCP	references/api/ethconf.md,references/api/wificonf.md
+DNS configuration	references/api/ethconf.md,references/api/wificonf.md
+proxy configuration	references/api/ethconf.md,references/api/wificonf.md
+proxy authentication	references/api/ethconf.md,references/api/wificonf.md
+PAC	references/api/ethconf.md,references/api/wificonf.md
 find image	screen.find_image,ImageObject:find_image,image.load_file
 image matching	screen.find_image,ImageObject:find_image,ImageObject:cv_find_image
 template matching	ImageObject:cv_detect_templates,ImageObject:cv_find_image
@@ -135,6 +149,7 @@ alerthelper	references/api/alerthelper.md
 AlertHelper	references/api/alerthelper.md
 system alert automation	references/api/alerthelper.md
 @xxt.portable	references/api/lua_closure_dump.md
+@xxt-portable	references/api/lua_closure_dump.md
 portable callback	references/api/lua_closure_dump.md
 unable to dump given function	references/api/lua_closure_dump.md
 settings.eval	references/api/Dialog.xui.md

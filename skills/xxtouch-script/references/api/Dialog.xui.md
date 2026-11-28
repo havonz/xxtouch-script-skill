@@ -49,6 +49,8 @@ XUI add-control calls return `dialog, control`. Use the control object for live 
 
 `settings.eval` runs on the UI side. Mark a function-valued `eval` and read the control's data from `args`. The regular `settings.callback` runs in the original script and can capture local variables such as `dlg` and `label`.
 
+The [`-- @xxt.portable` marker](lua_closure_dump.md) requires XXTouch versions after 20261128 on the encryption side.
+
 ```lua
 dialog.engine = "xui"
 local dlg = dialog()
