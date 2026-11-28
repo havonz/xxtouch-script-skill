@@ -2,7 +2,7 @@
 
 Version requirement: **XXTouch later than 20260402 is required.** Load the built-in module with `local cv = require("image.cv")`. The signatures below describe the XXTouch Lua bindings, not the Python or C++ signatures.
 
-Every supported `cv.*` function is indexed by name in `references/api-index.tsv`. Shared image/matrix functions have their full module signatures in the **Module call** column of the [cv.mat reference](cv.mat.md). This page documents functions without a matching matrix method and the higher-level ImageObject APIs.
+Look up functions by symbol in `references/api-index.tsv`. For the 1.5.0 namespaces, feature handles and file readers/writers, use the [grouped vision reference](image.cv.vision.md). Shared image/matrix functions have their full module signatures in the **Module call** column of the [cv.mat reference](cv.mat.md). This page documents functions without a matching matrix method and the higher-level ImageObject APIs.
 
 - [Shared image and matrix functions](#shared-image-and-matrix-functions)
 - [Types and conversion](#types-and-conversion)
@@ -14,7 +14,7 @@ Every supported `cv.*` function is indexed by name in `references/api-index.tsv`
 - [High-level ImageObject functions](#high-level-imageobject-functions)
 - [Built-in Paddle Lite bindings](#built-in-paddle-lite-bindings)
 
-Examples assume `cv` is loaded. Image variables such as `img`, `other_img`, and `template_img` are existing ImageObjects. Coordinates are image-local pixels. Contours are one-based arrays of `{x, y}` points with integer pixel coordinates; transformation functions also accept floating-point points.
+Examples assume `cv` is loaded. Image variables such as `img`, `other_img`, and `template_img` are existing ImageObjects. Coordinates are image-local pixels. Contours are one-based arrays of points. In 1.5.0, low-level geometry accepts fractional coordinates as `{x=..., y=...}` or `{x, y}`. The published ImageObject shape search uses integer vertices.
 
 ## Shared Image and Matrix Functions
 
@@ -46,7 +46,7 @@ local out = cv.draw_contours(img, contours, 0x00FF00, 2)
 | `cv.is(value)` | Boolean; true for either an ImageObject or `cv.mat`. |
 | `cv.type(value)` | `"image_object"`, `"cv.mat"`, or `nil` for an unsupported value. This is different from the matrix storage type returned by `mat:type()`. |
 | `cv.version()` | OpenCV version string, not the XXTouch release date. |
-| `cv.from_image(src[, color_mode])` | Independent matrix copy. For an ImageObject, use `"bgra"`, `"bgr"`, `"gray"`/`"grey"`, `"rgb"`, or `"rgba"` as needed. |
+| `cv.from_image(src[, color_mode][, opts])` | Independent matrix copy. In 1.5.0, `straight_alpha=true` unpremultiplies stored colors from an ImageObject. For an ImageObject, use `"bgra"`, `"bgr"`, `"gray"`/`"grey"`, `"rgb"`, or `"rgba"` as needed. |
 | `cv.mat.is(value)` | Boolean; true only for a matrix userdata. |
 
 For `cv.to_image(src[, opts])`, see the explicit signature and conversion rules in [inspection, copying, and conversion](cv.mat.md#inspection-copying-and-conversion). Keep analytical float matrices as matrices; converting them to images can normalize or truncate values.
@@ -234,8 +234,10 @@ These functions require ImageObjects, not `cv.mat`, except that `stitch_long` ta
 
 `find_image` options: `confidence_threshold` (default `95`, range `1..100`), `find_all` (default `false`), `downscale` (default `1`, range `0.1..1`), `should_visualize` (default `false`), and `mask` (an ImageObject with the original template dimensions). The template must fit inside `big`. White mask pixels participate; black mask pixels are ignored. Returned coordinates are relative to the original image even when downscaling.
 
-- Single match: `x, y, confidence`; an unmatched result uses `x = -1, y = -1`. When visualization is requested, it is the fourth result.
-- All matches: an array of `{x, y, confidence}`, empty when unmatched. When visualization is requested, it is the second result.
+- A single-result search returns the best `x, y, confidence`. Compare confidence against your own acceptance threshold. The optional visualization is the fourth result. If the native search fails, the single-result form returns `-1, -1, -2`.
+- With `find_all=true`, the result is an array of `{x, y, confidence}` entries meeting the threshold. With visualization enabled, the image is the second result.
+
+`cv.find_image_old(big, templ[, opts])` and `big:cv_find_image_old(templ[, opts])` expose the older scaling and scoring algorithm. Keep the same entry point and threshold in an existing script.
 
 ```lua
 local matches, visual = cv.find_image(img, template_img, {
@@ -255,7 +257,7 @@ A single-result search has a different return shape from `find_all = true`:
 local x, y, confidence = cv.find_image(img, template_img, {
     confidence_threshold = 92,
 })
-if x ~= -1 then
+if confidence >= 92 then
     print(x, y, confidence)
 end
 ```

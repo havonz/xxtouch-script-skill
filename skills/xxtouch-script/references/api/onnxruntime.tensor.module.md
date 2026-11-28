@@ -208,11 +208,12 @@ OpenCV:
 mat, error_message = tensor:to_cv_mat({
     layout = "hwc",
     channel_order = "rgb",
-    coreml_data_type = "uint8",
+    coreml_data_type = "float32",
+    data_type = "uint8",
 })
 ```
 
-Requires `require("image.cv")` first. Some tensor types cannot be mapped directly to `cv.mat`; pass `coreml_data_type` explicitly in that case.
+Requires `require("image.cv")` first. `coreml_data_type` selects the intermediate Core ML storage type. `data_type` selects the resulting Mat depth. Check the first return value for success and use the second for the error message.
 
 ## Module-Level Numeric Helpers
 - `ort.clamp(tensor, min, max)`

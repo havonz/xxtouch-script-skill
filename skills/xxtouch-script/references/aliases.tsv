@@ -313,7 +313,7 @@ ORT	onnxruntime,onnxruntime.session.module,onnxruntime.tensor.module
 ORT tensor	onnxruntime.tensor.module,references/api/onnxruntime.tensor.module.md
 image.cv	image.cv,references/api/image.cv.md
 cv.mat	cv.mat,references/api/cv.mat.md
-OpenCV	image.cv,cv.mat,references/api/image.cv.md,references/api/image.cv.functions.md
+OpenCV	image.cv,cv.mat,references/api/image.cv.md,references/api/image.cv.vision.md,references/api/image.cv.functions.md
 OpenCV matrix	cv.mat,references/api/cv.mat.md
 opencv matrix	cv.mat,references/api/cv.mat.md
 cv.from_image	image.cv,cv.from_image,references/api/image.cv.md
@@ -380,6 +380,17 @@ masked assignment	cv.mat:in_range,cv.mat:set_to,references/api/cv.mat.md
 inverse color matching	cv.mat:in_range,cv.mat:bitwise_not,cv.mat:set_to,references/api/image.cv.md
 connected components	cv.mat:connected_components_with_stats,references/api/cv.mat.md
 gradient magnitude	cv.mat:sobel,cv.mat:magnitude,references/api/cv.mat.md
+raw Mat bytes	cv.mat.from_bytes,cv.mat:bytes
+shared ROI	cv.mat:roi,cv.mat:reshape
+masked template matching	cv.imgproc.match_template,cv.core.min_max_loc
+feature matching	cv.features2d.orb,cv.features2d.bf_matcher,cv.calib3d.find_homography
+optical flow	cv.video.calc_optical_flow_pyr_lk,cv.video.calc_optical_flow_farneback
+ArUco marker detection	cv.aruco.detect_markers
+video file seeking	cv.videoio.open_file,capture:set,capture:get
+video file writing	cv.videoio.open_writer,writer:write,writer:release
+image codecs	cv.imgcodecs.imread,cv.imgcodecs.imencode
+GrabCut segmentation	cv.imgproc.grab_cut
+perceptual hash	cv.img_hash.p_hash,cv.img_hash.compare
 cv functions	image.cv,references/api/image.cv.functions.md
 OpenCV functions	image.cv,references/api/image.cv.functions.md
 contour geometry	cv.bounding_rect,cv.approx_poly_dp,cv.convex_hull,references/api/image.cv.functions.md

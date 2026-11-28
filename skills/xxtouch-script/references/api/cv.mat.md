@@ -1,6 +1,6 @@
 # cv.mat: Working Guide and Method Reference
 
-Version requirement: **XXTouch later than 20260402 is required.** This applies to every method and example below. The signatures follow the XXTouch Lua binding, which differs from OpenCV's Python and C++ APIs.
+The original matrix methods require XXTouch later than 20260402. The constructors, pixel accessors and shared views below require `image.cv` 1.5.0. Use the [grouped vision reference](image.cv.vision.md) for the OpenCV namespaces.
 
 For loading the module and ImageObject operations, see [image.cv](image.cv.md). For module-only functions, see the [cv.* function reference](image.cv.functions.md). For color replacement and transparency recipes, see its [practical examples](image.cv.md#practical-examples-color-replacement-inverse-matching-and-transparency).
 
@@ -34,7 +34,29 @@ local edges = blurred:canny(80, 160)
 local out = edges:to_image()
 ```
 
-`cv.mat` is a userdata containing an image or a numerical matrix. Create it with `cv.from_image(img[, mode])`, `img:cv_to_mat([mode])`, or another CV operation. `cv.mat` itself is a table exposing `cv.mat.is(value)`, not a constructor. This binding does not expose NumPy-style indexing, `mat:get`, `mat:at`, `mat:zeros`, or arbitrary Lua-table construction. Use ImageObject pixel APIs when individual pixel access is necessary.
+A Mat instance is userdata. Type names include `float32`, `uint8C4` and `CV_8UC3`. A channel suffix can specify 1 through 512 where the operator supports that count. The `cv.mat` table contains the type check and constructors. Use `cv.from_image(img[, mode])` to start from an ImageObject. For synthetic data in 1.5.0, choose one of these constructors.
+
+| Call | Result |
+| --- | --- |
+| `cv.mat.zeros(rows, cols[, dtype])` | A new zero-filled Mat. The default type is single-channel `uint8`. |
+| `cv.mat.ones(rows, cols[, dtype])` | A new Mat with 1 in every channel. |
+| `cv.mat.eye(rows, cols[, dtype])` | Diagonal ones in the first channel. Supports up to four channels. |
+| `cv.mat.from_table(rows, cols, dtype, values)` | A flat row-major array with the channels of each pixel adjacent. |
+| `cv.mat.from_bytes(rows, cols, dtype, bytes)` | Packed native-endian pixels. For encoded PNG/JPEG bytes use `cv.imgcodecs.imdecode`. |
+| `mat:get(row, col[, channel])` | A scalar when one channel is requested or present, otherwise a channel array in storage order. Integer depths return Lua integers. |
+| `mat:set(row, col, value[, channel])` | Writes a scalar or channel array and returns the receiver. |
+| `mat:roi(x, y, width, height)` | A shared rectangular view. Changes to its pixels are visible in the parent. Use `:clone()` for independent data. |
+| `mat:reshape(rows, cols[, channels])` | A view with the same number of scalar elements. Clone a strided ROI before changing its row count. |
+| `mat:bytes()` | A tightly packed string in row order, including for a strided ROI. |
+
+```lua
+local cv = require("image.cv")
+local m = cv.mat.from_table(2, 3, "uint8", {1, 2, 3, 4, 5, 6})
+local view = m:roi(1, 0, 2, 2)
+view:set(1, 0, 99)
+assert(m:get(1, 1) == 99)
+assert(view:bytes() == string.char(2, 3, 99, 6))
+```
 
 The method tables give the complete module signature alongside each shared matrix method. `src` is an ImageObject or matrix; `channel` is a single-channel source matrix; `x`/`magnitude` identify vector components. For ImageObject inputs, module functions can differ in default return type; see the [function calling rules](image.cv.functions.md#shared-image-and-matrix-functions). Additional images or matrices are ordinary arguments. `alpha:insert_channel(dst, 3)` inserts the receiver into `dst`, not the other way around.
 
@@ -75,7 +97,7 @@ local unchanged_img = independent:to_image()
 | `mat:astype(type_name[, opts])` | Method only | New matrix with converted numeric depth. Use `"float32"` to preserve signed/fractional results or `"uint8"` for ordinary pixels. |
 | `mat:to_image([opts])` | `cv.to_image(src[, opts])` | New displayable ImageObject. Float matrices are normalized to `0..255` by default; use `{normalize = false}` to convert without normalization. |
 
-`astype` converts numeric storage, not color spaces or channel layouts. Even a type string with a `C` suffix does not replace `cvt_color`, `extract_channel`, or `merge`. Numeric conversion does not automatically scale `0..255` to `0..1`.
+`astype` converts numeric storage, not color spaces or channel layouts. Even a type string with a `C` suffix does not replace `cvt_color`, `extract_channel`, or `merge`. Numeric conversion does not automatically scale `0..255` to `0..1`. On an ImageObject round trip, `from_image(img, {straight_alpha=true})` unpremultiplies RGB and `mat:to_image({straight_alpha=true})` premultiplies straight BGRA for display.
 
 `to_image` displays single-channel data as opaque grayscale, three-channel data as BGR, and four-channel data as BGRA. Convert HSV, Lab, RGB, or RGBA results to the corresponding BGR/BGRA layout before export. Keep float response maps, histograms, and label matrices as matrices for analysis; converting them to an image can discard numerical information.
 
@@ -121,7 +143,7 @@ The array indices above are one-based even though the extracted alpha channel in
 | --- | --- | --- |
 | `mat:in_range(lower, upper[, opts])` | `cv.in_range(src, lower, upper[, opts])` | Single-channel `uint8` mask: `255` when every channel lies inside its inclusive bounds, `0` otherwise. |
 | `mat:set_to(value[, mask][, opts])` | `cv.set_to(src, value[, mask][, opts])` | Set selected pixels to a scalar color/value; unselected pixels remain unchanged. With no mask, fill the whole matrix. |
-| `mat:copy_to([mask][, opts])` | `cv.copy_to(src[, mask][, opts])` | Matrix copy. The current binding starts from a full source copy, so an optional mask does **not** black out unselected pixels or name a separate destination. Use `set_to` for selective changes. |
+| `mat:copy_to([mask][, opts])` | `cv.copy_to(src[, mask][, opts])` | In 1.5.0 an independent masked copy contains zeros outside the selection. In 1.4.3 those pixels came from the source. Omit the mask for a complete copy. |
 | `mat:bitwise_and(other[, mask][, opts])` | `cv.bitwise_and(src, other[, mask][, opts])` | Bitwise intersection. Use with two `0/255` masks to require both conditions. |
 | `mat:bitwise_or(other[, mask][, opts])` | `cv.bitwise_or(src, other[, mask][, opts])` | Bitwise union. Use with masks to accept either condition. |
 | `mat:bitwise_xor(other[, mask][, opts])` | `cv.bitwise_xor(src, other[, mask][, opts])` | Bits that differ; for masks, selects exactly one condition. |
@@ -163,7 +185,7 @@ local out = mat:set_to(0x000000, selected, {return_image = true})
 
 Interpolation names include `nearest`, `linear`, `cubic`, `area`, and `lanczos4`. Use `nearest` when resizing binary masks; interpolating mask values changes their meaning. `resize` also accepts `opts.interpolation`. `pyr_down`/`pyr_up` allow `opts.width` and `opts.height` within OpenCV's pyramid size constraints, rather than arbitrary resize dimensions.
 
-For warp methods, interpolation, border type, and numeric border color are positional arguments. Passing `opts.border_type` alone does not configure those methods. `remap` does read `opts.interpolation`, `opts.border_type`, and `opts.border_value`, and accepts `nil` to skip `map2`. A pair of single-channel `float32` maps stores source x and y coordinates for every destination pixel; this binding has no generic coordinate-map constructor.
+For warp methods, interpolation, border type, and numeric border color are positional arguments. Passing `opts.border_type` alone does not configure those methods. `remap` does read `opts.interpolation`, `opts.border_type`, and `opts.border_value`, and accepts `nil` to skip `map2`. A pair of single-channel `float32` maps stores source x and y coordinates for every destination pixel; build them with the 1.5.0 Mat constructors and pixel accessors.
 
 Use `cv.get_rotation_matrix_2d`, `cv.get_affine_transform`, or `cv.get_perspective_transform` to create transform matrices. Affine/projective methods also accept numeric tables of the required shape.
 
@@ -205,7 +227,7 @@ local translated = mat:warp_perspective({
 | `mat:compare(rhs, op[, opts])` | `cv.compare(src, rhs, op[, opts])` | Per-channel `0/255` comparison using `eq`, `ne`, `lt`, `le`, `gt`, or `ge`. |
 | `mat:add_weighted(alpha, other, beta[, gamma][, opts])` | `cv.add_weighted(src, alpha, other, beta[, gamma][, opts])` | Weighted blend `alpha * mat + beta * other + gamma`; matrices must have identical dimensions and type. |
 
-For `add`, `subtract`, `multiply`, `divide`, and `compare`, matrix operands need matching dimensions and channel counts; the right-hand depth is converted to the receiver's depth. Convert both operands to `float32` **before** arithmetic when preserving negatives, fractions, or large values matters. `opts.dtype` selects output depth on arithmetic methods except `absdiff` and `compare`. With `multiply`/`divide`, supply the scale before `opts`; with `add_weighted`, supply `gamma` before `opts`.
+For `add`, `subtract`, `multiply`, `divide`, and `compare`, the top-level and Mat forms convert a matching right-hand matrix to the receiver's depth. The [grouped arithmetic operators](image.cv.vision.md#core-and-image-processing) support explicit mixed-depth arithmetic and native-depth comparisons. Convert both operands to `float32` **before** arithmetic when preserving negatives, fractions, or large values matters. `opts.dtype` selects output depth on arithmetic methods except `absdiff` and `compare`. With `multiply`/`divide`, supply the scale before `opts`; with `add_weighted`, supply `gamma` before `opts`.
 
 `compare` on a multichannel matrix returns a multichannel result, not a single pixel mask. Use grayscale comparison or `in_range` when constructing a mask for `set_to`.
 
@@ -314,13 +336,15 @@ local gx = gray:sobel(1, 0)
 local gradient_preview = gx:convert_scale_abs():to_image()
 ```
 
+For opening or closing a shared ROI, set `border_type="isolated"` to use only ROI pixels and obtain matching edges with in-place or independent output.
+
 ## Contours, Components, and Moments
 
 | Matrix call | Module call | Result and use |
 | --- | --- | --- |
 | `mat:find_contours([mode][, method][, opts])` | `cv.find_contours(src[, mode][, method][, opts])` | Array of contours, each an array of `{x, y}` points. Use a binary mask. |
 | `mat:connected_components_with_stats([connectivity][, ltype])` | `cv.connected_components_with_stats(src[, connectivity][, ltype])` | Table with `count`, `labels`, `stats`, `centroids`, and `components`. Connectivity is `4` or `8`; label type is `"int32"` or `"uint16"`. |
-| `mat:find_non_zero()` | `cv.find_non_zero(src)` | Array of `{x, y}` points for nonzero grayscale pixels. Use `count_non_zero` when only the count is needed. |
+| `mat:find_non_zero()` | `cv.find_non_zero(src)` | Array of `{x, y}` points for nonzero grayscale pixels. Use `count_non_zero` when only the count is needed. For signed or fractional single-channel data, use `cv.core.find_non_zero` or `cv.core.count_non_zero` to preserve input depth. |
 | `mat:moments([binary_image])` | `cv.moments(src[, binary_image])` | Table of spatial, central, and normalized moments, including `m00`, `m10`, and `m01`. |
 | `mat:hu_moments([binary_image])` | `cv.hu_moments(src[, binary_image])` | Array of seven Hu moments computed directly from the image/mask, not from a moments table. |
 
@@ -343,6 +367,8 @@ for _, component in ipairs(components.components) do
 end
 local out = marked:to_image()
 ```
+
+In 1.5.0, pass the list returned by `find_contours` directly to `draw_contours`, `polylines` or `fill_poly`.
 
 Contour geometry functions such as `cv.bounding_rect(contour)` and `cv.contour_area(contour)` are module functions rather than matrix methods:
 
@@ -367,12 +393,16 @@ local out = marked:to_image()
 
 | Matrix call | Module call | Result and use |
 | --- | --- | --- |
-| `mat:match_template(templ[, method][, mask])` | `cv.match_template(src, templ[, method][, mask])` | Float response matrix, not coordinates or a confidence percentage. Default method is `ccoeff_normed`. |
+| `mat:match_template(templ[, method][, mask])` | `cv.match_template(src, templ[, method][, mask])` | Single-channel `float32` response map. The default is `ccoeff_normed` without a mask and `ccorr_normed` with a mask in 1.5.0. |
 | `mat:min_max_loc([mask])` | `cv.min_max_loc(src[, mask])` | Table `{min_val, max_val, min_loc = {x, y}, max_loc = {x, y}}`; input must be single-channel. |
-| `mat:calc_hist([opts])` | `cv.calc_hist(src[, opts])` | Single-channel float histogram matrix for one chosen input channel. |
+| `mat:calc_hist([mask][, opts])` | `cv.calc_hist(src[, mask][, opts])` | Single-channel float histogram matrix for one chosen input channel. |
 | `mat:compare_hist(other[, method])` | `cv.compare_hist(src, other[, method])` | Numeric histogram similarity/distance, with meaning determined by the method. |
 
-Search and template must have compatible depth/channels; the template must fit inside the search image. Matching strips BGRA alpha; it does not automatically use alpha as a mask. An explicit mask must match template dimensions, and its support depends on the chosen OpenCV method. `sqdiff` and `sqdiff_normed` use the **minimum** response; `ccorr`, `ccorr_normed`, `ccoeff`, and `ccoeff_normed` use the **maximum**. Coordinates give the top-left template position. Standard normalized scores are not the `0..100` thresholds used by `cv.find_image`.
+Search and template must have compatible depth/channels; the template must fit inside the search image. Matching strips BGRA alpha; it does not automatically use alpha as a mask. In 1.5.0 an explicit template-sized mask selects nonzero grayscale values. Color masks use their grayscale values and ignore alpha. With a mask, the supported methods are `sqdiff` and `ccorr_normed`. `sqdiff` and `sqdiff_normed` use the **minimum** response; `ccorr`, `ccorr_normed`, `ccoeff`, and `ccoeff_normed` use the **maximum**. Coordinates give the top-left template position. Standard normalized scores are not the `0..100` thresholds used by `cv.find_image`.
+
+A completely black mask returns an all-zero map in 1.5.0. A zero-energy normalized window scores zero. Floating-point template values outside the selection may be NaN or infinite. If the selection covers a non-finite search pixel, the affected window scores zero for `ccorr_normed` and NaN for `sqdiff`. Other windows keep their scores.
+
+For pixel equality, check the highest-scoring candidates with `cv.core.norm(search:roi(x, y, w, h), templ, "inf", mask) == 0`. Use a single-channel `uint8` mask matching the template dimensions. Each selected channel in both the candidate and the template must be finite. Grayscale scores very close to 1 can change order at floating-point rounding boundaries.
 
 ```lua
 local search = cv.from_image(img, "gray")
@@ -385,7 +415,17 @@ local out = cv.from_image(img, "bgr"):rectangle(x, y,
     x + width - 1, y + height - 1, 0x00FF00, 2):to_image()
 ```
 
-Histogram options: `channel` (zero-based, default `0`), `hist_size` (default `256`), `ranges = {min, max}` (default `{0, 256}`, upper endpoint excluded), and optional `mask`. Use the same bins, range, and normalization when comparing histograms. Comparison methods include `correl`, `chisqr`, `intersect`, `bhattacharyya`, `chisqralt`, and `kldiv`. Correlation/intersection favor larger values; distance methods favor smaller values.
+For a floating-point intensity match, keep the response as a Mat. This example uses a template-sized, nonempty `uint8` mask and finite values in the selected pixels.
+
+```lua
+local scores = cv.imgproc.match_template(search, templ, "ccorr_normed", mask)
+local best = cv.core.min_max_loc(scores).max_loc
+local w, h = templ:size()
+local candidate = search:roi(best.x, best.y, w, h)
+local exact = cv.core.norm(candidate, templ, "inf", mask) == 0
+```
+
+Histogram options: `channel` (zero-based, default `0`), `hist_size` (default `256`), `ranges = {min, max}` (default `{0, 256}`, upper endpoint excluded), and optional `mask`. Use the same bins, range, and normalization when comparing histograms. In 1.5.0, `{uniform = false, ranges = {0, 10, 40, 256}}` creates three bins with inclusive lower and exclusive upper edges. An explicit `hist_size` must equal the number of edges minus one. Comparison methods include `correl`, `chisqr`, `intersect`, `bhattacharyya`, `chisqralt`, and `kldiv`. Correlation/intersection favor larger values; distance methods favor smaller values.
 
 ```lua
 local a = cv.from_image(img, "gray")
@@ -404,6 +444,8 @@ local similarity = ha:compare_hist(hb, "correl")
 | `mat:hough_circles(method, dp, min_dist[, param1][, param2][, min_radius][, max_radius])` | `cv.hough_circles(src, method, dp, min_dist[, param1][, param2][, min_radius][, max_radius])` | Array of `{x, y, radius}` circles. Use grayscale input and method `"gradient"`. |
 | `mat:good_features_to_track(max_corners, quality_level, min_distance[, mask][, block_size][, use_harris][, k])` | `cv.good_features_to_track(src, max_corners, quality_level, min_distance[, mask][, block_size][, use_harris][, k])` | Array of `{x, y}` corner points. `quality_level` is a fraction in `0..1`; `min_distance` is in pixels. |
 | `mat:distance_transform([distance_type][, mask_size][, opts])` | `cv.distance_transform(src[, distance_type][, mask_size][, opts])` | Distance from each nonzero mask pixel to the nearest zero pixel. Default is `l2`, mask size `3`, float32 output; `opts.dst_type` selects output type. |
+
+With the legacy positional Harris switch, numeric 0 and 1 both enable Harris under Lua truth rules. Use `false` to disable it. The grouped detector accepts float32 input for subpixel refinement.
 
 ```lua
 local gray = cv.from_image(img, "gray")

@@ -6,7 +6,7 @@
 local cv = require("image.cv")
 ```
 
-Version requirement: **XXTouch later than 20260402 is required.** This requirement applies to all practical examples below.
+The original bridge requires XXTouch later than 20260402. Module version `1.5.0` adds the [grouped vision API](image.cv.vision.md) and [Mat constructors and views](cv.mat.md#creation-calls-and-ownership). `cv._VERSION` identifies the Lua bridge. `cv.version()` reports the bundled OpenCV version (3.4.20 in bridge 1.5.0). When targeting a mix of devices, check for the particular function you need, such as `cv.videoio and cv.videoio.open_file`.
 
 After loading, it returns the `cv` module table and adds a set of `cv_*` methods to `image_object`.
 
@@ -16,7 +16,7 @@ For lookup by function name, use the [cv.* module function reference](image.cv.f
 
 - Color space conversion, thresholding, filtering, morphology, contours, template matching, and geometric transforms.
 - Use `cv.mat` when an `image_object` needs to be converted into an intermediate matrix for processing.
-- For simple screenshots, color search, and basic ImageObject operations, prefer existing `screen` / `image_object` APIs.
+- For screenshot template coordinates and a confidence percentage, keep the published `cv.find_image` or `img:cv_find_image` call. For a response map, a custom mask or a sequence of image operators, use `cv.imgproc.match_template` and keep intermediate results as matrices.
 
 ## image_object and cv.mat
 
@@ -39,7 +39,7 @@ local img2 = cv.to_image(mat1)
 local img3 = mat1:to_image({normalize = true})
 ```
 
-`cv.from_image(src[, color_mode])` supports common `color_mode` values:
+`cv.from_image(src[, color_mode][, opts])` copies image pixels. It preserves stored premultiplied BGRA by default. In 1.5.0, pass `{straight_alpha = true}` to unpremultiply the colors of an ImageObject. Supported color modes are listed below.
 
 - `"bgra"`
 - `"bgr"`
@@ -188,7 +188,7 @@ local stat = cv.min_max_loc(response)
 print(stat.max_val, stat.max_loc.x, stat.max_loc.y)
 ```
 
-`cv.min_max_loc` returns `min_val`, `max_val`, `min_loc = {x, y}`, and `max_loc = {x, y}`.
+`cv.min_max_loc` returns `min_val`, `max_val`, `min_loc = {x, y}`, and `max_loc = {x, y}`. With a template mask, choose `ccorr_normed` for a maximum or `sqdiff` for a minimum. See [mask selection, scores and exact pixel checks](cv.mat.md#template-matching-and-histograms).
 
 ## Drawing
 

@@ -34,7 +34,7 @@ The helper installs the bundled template, editor settings, project instructions,
 - Use `local profile = require("profile")` for [.mobileconfig profiles](references/api/profile.md).
 - [UI elements](references/third-party/ui_element.md) for `device_ui_element_*`. [Other modules](references/third-party/index.md).
 - [Screen, touch, image patterns](references/workflow.md) · [Color similarity](references/color-similarity.md) (`scripts/color_similarity.py`) · [Code style](references/style.md).
-- [OpenCV](references/api/image.cv.md) · [cv functions](references/api/image.cv.functions.md) · [matrix methods](references/api/cv.mat.md).
+- [OpenCV setup and ImageObject recipes](references/api/image.cv.md) · [top-level functions](references/api/image.cv.functions.md) · [Mat construction, pixels and views](references/api/cv.mat.md) · [1.5.0 grouped operators, features and video files](references/api/image.cv.vision.md).
 - Use [human-assist helpers](references/human-assist.md) for screenshots, colors, points, rectangles, matrix dictionaries, and confirmations. If unavailable, request samples.
 
 ## Recognition
@@ -46,7 +46,7 @@ The helper installs the bundled template, editor settings, project instructions,
 
 ## Scripting
 
-When a built-in API saves a Lua function or sends it to another process, put `-- @xxt.portable` after the parameter list at its definition, even when the user hasn't mentioned v4 encryption (v4 版加密). XXTouch builds after `20261124` recognize the marker during encryption. Earlier compilers treat it as an ordinary Lua comment and apply their usual encryption rules. One file-header marker covers every function defined in that file. Pass external values as arguments or read the supplied `alert` or `args`. Callbacks that stay in the original script can capture its locals. For external modules, follow the module's own comments. [Function export examples](references/api/lua_closure_dump.md) · [`unable to dump given function`](references/api/lua_closure_dump.md#unable-to-dump-given-function)
+When a built-in API saves a Lua function or sends it to another process, put `-- @xxt.portable` after the parameter list at its definition, even when the user hasn't mentioned v4 encryption. XXTouch builds after `20261124` recognize the marker during encryption. Earlier compilers treat it as an ordinary Lua comment and apply their usual encryption rules. One file-header marker covers every function defined in that file. Pass external values as arguments or read the supplied `alert` or `args`. Callbacks that stay in the original script can capture its locals. For external modules, follow the module's own comments. [Function export examples](references/api/lua_closure_dump.md) · [`unable to dump given function`](references/api/lua_closure_dump.md#unable-to-dump-given-function)
 
 Use documented Lua 5.3 APIs. Built-ins such as `app`, `sys`, `touch`, `screen`, `image`, `file`, `http`, `json`, and `dialog` are globals. Do not require or shadow them. Prefer built-ins and append with `t[#t+1] = value`. For shell commands prefer [os.run](references/api/os.run.md) for stdin, stdout, stderr, and a timeout in seconds. Use `os.execute` or `io.popen` only on explicit request. Use project-relative paths or supplied values. Keep temporary files in `.tmp/` and exclude them with `scripts/ensure_config_ignores.py`.
 
