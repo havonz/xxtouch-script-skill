@@ -1,6 +1,6 @@
 # cv.mat: Working Guide and Method Reference
 
-The original matrix methods require XXTouch later than 20260402. The constructors, pixel accessors and shared views below require `image.cv` 1.5.0. Use the [grouped vision reference](image.cv.vision.md) for the OpenCV namespaces.
+The original matrix methods require XXTouch later than 20260402. **The constructors, pixel accessors, shared views and other features marked 1.5.0 require XXTouch versions after 20261128.** Use the [grouped vision reference](image.cv.vision.md) for the OpenCV namespaces.
 
 For loading the module and ImageObject operations, see [image.cv](image.cv.md). For module-only functions, see the [cv.* function reference](image.cv.functions.md). For color replacement and transparency recipes, see its [practical examples](image.cv.md#practical-examples-color-replacement-inverse-matching-and-transparency).
 

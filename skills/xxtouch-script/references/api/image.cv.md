@@ -6,7 +6,7 @@
 local cv = require("image.cv")
 ```
 
-The original bridge requires XXTouch later than 20260402. Module version `1.5.0` adds the [grouped vision API](image.cv.vision.md) and [Mat constructors and views](cv.mat.md#creation-calls-and-ownership). `cv._VERSION` identifies the Lua bridge. `cv.version()` reports the bundled OpenCV version (3.4.20 in bridge 1.5.0). When targeting a mix of devices, check for the particular function you need, such as `cv.videoio and cv.videoio.open_file`.
+The original bridge requires XXTouch later than 20260402. **The additions in `image.cv` 1.5.0 require XXTouch versions after 20261128.** These include the [grouped vision API](image.cv.vision.md) and [Mat constructors and views](cv.mat.md#creation-calls-and-ownership). `cv._VERSION` identifies the Lua bridge. `cv.version()` reports the bundled OpenCV version (3.4.20 in bridge 1.5.0). When targeting a mix of devices, check for the particular function you need, such as `cv.videoio and cv.videoio.open_file`.
 
 After loading, it returns the `cv` module table and adds a set of `cv_*` methods to `image_object`.
 

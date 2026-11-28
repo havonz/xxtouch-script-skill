@@ -1,5 +1,7 @@
 # OpenCV groups and video files in image.cv 1.5.0
 
+**The grouped calls and handle methods on this page require XXTouch versions after 20261128 (image.cv 1.5.0).**
+
 Load `local cv = require("image.cv")`. Use `cv._VERSION` for the Lua binding version and `cv.version()` for the OpenCV version. When a script must run on 1.4.3 as well, test for the specific group or function before calling it. These names follow the XXTouch Lua bridge.
 
 - [Core and image processing](#core-and-image-processing)

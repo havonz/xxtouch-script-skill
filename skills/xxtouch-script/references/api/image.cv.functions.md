@@ -1,6 +1,6 @@
 # image.cv: Module Function Reference
 
-Version requirement: **XXTouch later than 20260402 is required.** Load the built-in module with `local cv = require("image.cv")`. The signatures below describe the XXTouch Lua bindings, not the Python or C++ signatures.
+The original bridge requires XXTouch later than 20260402. **Features marked 1.5.0 require XXTouch versions after 20261128**, including the `straight_alpha` option and subpixel contour geometry. Load the built-in module with `local cv = require("image.cv")`. The signatures below describe the XXTouch Lua bindings, not the Python or C++ signatures.
 
 Look up functions by symbol in `references/api-index.tsv`. For the 1.5.0 namespaces, feature handles and file readers/writers, use the [grouped vision reference](image.cv.vision.md). Shared image/matrix functions have their full module signatures in the **Module call** column of the [cv.mat reference](cv.mat.md). This page documents functions without a matching matrix method and the higher-level ImageObject APIs.
 
@@ -36,6 +36,7 @@ local used, mask = cv.threshold(smooth, 0, 255, "binary|otsu", {
     return_threshold = true,
 })
 local contours = cv.find_contours(mask, "external", "simple")
+-- Passing the returned contour list directly requires XXTouch after 20261128.
 local out = cv.draw_contours(img, contours, 0x00FF00, 2)
 ```
 

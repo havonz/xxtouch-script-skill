@@ -34,7 +34,7 @@ The helper installs the bundled template, editor settings, project instructions,
 - Use `local profile = require("profile")` for [.mobileconfig profiles](references/api/profile.md).
 - [UI elements](references/third-party/ui_element.md) for `device_ui_element_*`. [Other modules](references/third-party/index.md).
 - [Screen, touch, image patterns](references/workflow.md) · [Color similarity](references/color-similarity.md) (`scripts/color_similarity.py`) · [Code style](references/style.md).
-- [OpenCV setup and ImageObject recipes](references/api/image.cv.md) · [top-level functions](references/api/image.cv.functions.md) · [Mat construction, pixels and views](references/api/cv.mat.md) · [1.5.0 grouped operators, features and video files](references/api/image.cv.vision.md).
+- [OpenCV setup and ImageObject recipes](references/api/image.cv.md) · [top-level functions](references/api/image.cv.functions.md) · [Mat construction, pixels and views](references/api/cv.mat.md) · [1.5.0 grouped operators, features and video files](references/api/image.cv.vision.md). The 1.5.0 additions require XXTouch versions after 20261128.
 - Use [human-assist helpers](references/human-assist.md) for screenshots, colors, points, rectangles, matrix dictionaries, and confirmations. If unavailable, request samples.
 
 ## Recognition
