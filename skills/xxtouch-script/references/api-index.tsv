@@ -368,6 +368,7 @@ LCC.web_file.copy_overwrite	references/lancontrol-api/web-file/copy_overwrite.md
 LCC.web_file.copy_overwrite_merge	references/lancontrol-api/web-file/copy_overwrite_merge.md	Copy With Overwrite-And-Merge
 LCC.web_file.crc32	references/lancontrol-api/web-file/crc32.md	Calculate File CRC32
 LCC.web_file.delete	references/lancontrol-api/web-file/delete.md	Delete Files Or Directories
+LCC.web_file.download_dir	references/lancontrol-api/web-file/download_dir.md	Download Controller Folder To Device
 LCC.web_file.download_file	references/lancontrol-api/web-file/download_file.md	Download Controller File To Device
 LCC.web_file.exists	references/lancontrol-api/web-file/exists.md	Check Path Existence
 LCC.web_file.get_line	references/lancontrol-api/web-file/get_line.md	Read A Single Line
@@ -391,5 +392,6 @@ LCC.web_file.set_lines	references/lancontrol-api/web-file/set_lines.md	Overwrite
 LCC.web_file.set_range_lines	references/lancontrol-api/web-file/set_range_lines.md	Replace A Range Of Lines
 LCC.web_file.sha1	references/lancontrol-api/web-file/sha1.md	Calculate File SHA1
 LCC.web_file.size	references/lancontrol-api/web-file/size.md	Get Path Size
+LCC.web_file.upload_dir	references/lancontrol-api/web-file/upload_dir.md	Upload Device Folder To Controller
 LCC.web_file.upload_file	references/lancontrol-api/web-file/upload_file.md	Upload Device File To Controller
 LCC.web_file.writes	references/lancontrol-api/web-file/writes.md	Overwrite Controller File Content
