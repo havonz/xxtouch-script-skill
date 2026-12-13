@@ -23,6 +23,8 @@ ok, err = LCC.web_file.download_file(path, target_path, timeout?)
 > Downloads a file from the controller and saves it to the device.  
 > Returns `false` if the target directory is missing or the write fails.  
 
+A failed download preserves an existing destination. The next transfer checks for [abandoned temporary files and old backups](README.md#interrupted-transfers).
+
 ## Example
 ```lua
 local ok, err = LCC.web_file.download_file("/scripts/main.lua", XXT_SCRIPTS_PATH.."/cache.lua")
