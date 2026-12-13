@@ -66,7 +66,7 @@ Omit `--apply` when you only want to preview the manifest that would be written.
 
 Create one assist task per screen or needed artifact. Put workflow metadata in `input` so the UI and later Agent runs can identify it.
 
-Use XXTLanControl HTTP MCP when available. Call known human-assist tools directly through `tool_call`, with an explicit `tool` name. When names are unknown, `tool_list({})` lists them; use `tool_info` with `tools` to fetch several needed definitions together before calling. Tool IDs include `xxt_assist_create_task`, `xxt_assist_list_tasks`, `xxt_assist_get_task`, `xxt_assist_wait_result`, and `xxt_assist_cancel_task`; these are not independent MCP tools. If unavailable, ask the user for screenshots, points, rectangles, or matrix data.
+With XXTLanControl MCP, use `tool_call` to run `xxt_assist_create_task`, `xxt_assist_list_tasks`, `xxt_assist_get_task` or `xxt_assist_cancel_task`. To wait for a result, pass a positive `timeoutMs` to `xxt_assist_get_task`. After a timeout, reuse the same task ID. If MCP is unavailable, ask the user for screenshots, points, rectangles or matrix data.
 
 ```json
 {

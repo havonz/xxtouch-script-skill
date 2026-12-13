@@ -15,7 +15,7 @@ Build user scripts against this public module only.
 When XXTLanControl MCP tools are available, use them to inspect the current device UI before writing selectors:
 
 1. Capture the current UI:
-   - Call `tool_call({tool: "device_ui_element_snapshot", args: {...}})`. If parameters are unclear, use `tool_info` with `tools` to read the needed definitions together.
+   - Call `tool_call({tool: "device_ui_element_query", args: {method: "get_ui_snapshot_once"}})`.
    - Start with defaults. Increase `maxLevel` only when child elements are missing.
    - Use `includeHitState = true` when the action must verify the target is currently tappable.
    - Use `fallbackHitTest = true` for dialogs, keyboards, WebContent, or sparse element lists.

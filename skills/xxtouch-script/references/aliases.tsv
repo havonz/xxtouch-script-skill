@@ -178,7 +178,7 @@ render_flow	scripts/render_flow.py,references/human-assist.md,references/xxtdo-p
 install XXTDo	scripts/install_xxtdo.py,references/xxtdo.md,references/xxt.md,references/xpp.md
 install_xxtdo	scripts/install_xxtdo.py,references/xxtdo.md,references/xxt.md,references/xpp.md
 xxt_assist_create_task	references/human-assist.md
-xxt_assist_wait_result	references/human-assist.md
+xxt_assist_get_task	references/human-assist.md
 XPP project	references/xpp.md,xpp.info,xpp.bundle_path,xpp.resource_path
 script package structure	references/xpp.md,xpp.info,xpp.resource_path
 Info.lua	references/xpp.md,xpp.info
@@ -216,7 +216,6 @@ ui_element	ui_element,references/third-party/ui_element.md
 UI element	ui_element,references/third-party/ui_element.md
 element selector	ui_element,references/third-party/ui_element.md
 element action	ui_element,references/third-party/ui_element.md
-device_ui_element_snapshot	references/third-party/ui_element.md
 device_ui_element_query	references/third-party/ui_element.md
 device_ui_element_action	references/third-party/ui_element.md
 JSON	json.encode,json.decode,json.null
@@ -347,7 +346,7 @@ XXTDo.lua	references/xxtdo.md,references/xxtdo-patterns.md
 use XXTDo	references/xxtdo.md,references/xxtdo-patterns.md,references/xxt.md,references/xpp.md
 state machine	references/xxtdo-patterns.md
 screen state	references/xxtdo-patterns.md,screen.is_colors
-capture UI elements	device_ui_element_snapshot,references/third-party/ui_element.md
+capture UI elements	device_ui_element_query,references/third-party/ui_element.md
 copy into directory	file.copy,file.path.last_component,file.path.add_component
 move into directory	file.move,file.path.last_component,file.path.add_component
 path components	file.path.components,file.path.last_component,file.path.remove_last_component,file.path.add_component
