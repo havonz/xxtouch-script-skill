@@ -23,7 +23,7 @@ ok, err = LCC.web_file.download_file(path, target_path, timeout?)
 > Downloads a file from the controller and saves it to the device.  
 > Returns `false` if the target directory is missing or the write fails.  
 
-A failed download preserves an existing destination. The next transfer checks for [abandoned temporary files and old backups](README.md#interrupted-transfers).
+A failed download preserves an existing file. When transferring that file after an upgrade, the SDK restores a missing file only if there is exactly one matching backup from an older download. If the file exists or several backups match, it leaves the backups untouched.
 
 ## Example
 ```lua

@@ -15,7 +15,7 @@ Call after [connecting](../core/connect.md). Use an absolute device path and a c
 
 Returns true on success or false and an error message. The receiver stages all files before writing. A failed merge may have updated some files. Check the target before retrying an unconfirmed commit. Requires XXTouch after 20250914. Byte progress requires a version after 20260402.
 
-[Cleanup and recovery](README.md#interrupted-transfers) run automatically. If recovery restores a missing destination, the default `normal` mode reports a conflict. Inspect that folder before selecting an overwrite mode.
+[Cleanup and recovery](README.md#interrupted-transfers) run automatically. Check the destination before retrying an overwrite.
 
 ## Example
 
